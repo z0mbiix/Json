@@ -59,12 +59,16 @@ if (resultatJElement) {
 }
 
 // Get File
+const antallEleverElement = document.getElementById("antallElever");
+if (antallEleverElement) {
+    async function GetData() {
 
-async function GetData() {
-    const response = await fetch(data.json)
+    const response = await fetch("data.json")
     const data = await response.json();
 
-    
-}
+    antallEleverElement.textContent = "there are " + data.elevar.length + " students.";
 
 GetData();
+}
+}
+// find oldest student
